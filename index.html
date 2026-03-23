@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Artist Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom, #ffffff, #f3f4f6);
+      color: #333;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+
+    nav a {
+      margin-right: 20px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    section {
+      padding: 100px 40px;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero img {
+      width: 120px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .thumb {
+      height: 150px;
+      background: #ddd;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .filter button {
+      margin-right: 10px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      background: white;
+      cursor: pointer;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 90%;
+    }
+
+    .close {
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#work">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button onclick="toggleLang()">中文 / EN</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="hero">
+  <img src="https://via.placeholder.com/120" />
+  <h1>Siyuan Zhou</h1>
+  <p id="intro">3D Game Artist specializing in stylized environments and gameplay-driven design.</p>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <h2>Projects</h2>
+
+  <div class="filter">
+    <button onclick="filterProjects('All')">All</button>
+    <button onclick="filterProjects('Environment')">Environment</button>
+    <button onclick="filterProjects('Character')">Character</button>
+  </div>
+
+  <div class="grid" id="projectGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>Game Art student at Ringling College of Art and Design.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: your@email.com</p>
+  <p>ArtStation: yourlink</p>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="close" onclick="closeModal()">Close</div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<script>
+  let lang = "en";
+
+  const projects = [
+    {
+      title: { en: "Tang Detective Game", zh: "唐朝侦探游戏" },
+      category: "Environment",
+      desc: {
+        en: "A detective game set in Tang Dynasty.",
+        zh: "一个唐朝背景的侦探游戏"
+      }
+    }
+  ];
+
+  function renderProjects(list) {
+    const grid = document.getElementById("projectGrid");
+    grid.innerHTML = "";
+
+    list.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <div class="thumb"></div>
+        <h3>${p.title[lang]}</h3>
+        <p>${p.category}</p>
+      `;
+      div.onclick = () => openModal(p);
+      grid.appendChild(div);
+    });
+  }
+
+  function filterProjects(cat) {
+    if (cat === "All") renderProjects(projects);
+    else renderProjects(projects.filter(p => p.category === cat));
+  }
+
+  function toggleLang() {
+    lang = lang === "en" ? "zh" : "en";
+    document.getElementById("intro").innerText =
+      lang === "en"
+        ? "3D Game Artist specializing in stylized environments and gameplay-driven design."
+        : "专注于风格化场景与游戏设计的3D游戏美术设计师";
+
+    renderProjects(projects);
+  }
+
+  function openModal(p) {
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("modalTitle").innerText = p.title[lang];
+    document.getElementById("modalDesc").innerText = p.desc[lang];
+  }
+
+  function closeModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+  renderProjects(projects);
+</script>
+
+</body>
+</html>
